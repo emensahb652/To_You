@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Adwoa 💘</title>
+  <style>
+    body{
+      margin:0; min-height:100vh; display:grid; place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffe3ec, #fff);
+      color:#222;
+    }
+    .card{
+      width:min(680px, 92vw);
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(255, 105, 180, 0.25);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.10);
+      text-align:center;
+    }
+    h1{ margin:0 0 10px; font-size: clamp(30px, 4.5vw, 44px); }
+    p{ margin:10px 0; font-size: clamp(16px, 2.4vw, 19px); line-height:1.5; }
+    .emoji{ font-size: 28px; margin: 6px 0 14px; }
+    .btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+    button{
+      border:0; border-radius:999px; padding:12px 18px;
+      font-size:16px; cursor:pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+      transition: transform .12s ease;
+    }
+    button:active{ transform: scale(0.98); }
+    .yes{ background:#ff2d86; color:white; }
+    .no{ background:#f2f2f2; color:#333; }
+    .note{
+      margin-top:16px; padding:14px 14px;
+      background: #fff5f9;
+      border: 1px dashed rgba(255,45,134,0.45);
+      border-radius: 18px;
+      display:none;
+    }
+    .small{ opacity:0.85; font-size: 14px; margin-top: 12px; }
+    .hearts{
+      position: fixed; inset: 0; pointer-events:none; overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      animation: floatUp linear forwards;
+      opacity: 0.85;
+      font-size: 22px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.10));
+    }
+    @keyframes floatUp{
+      from{ transform: translateY(0) scale(1); opacity:0.0; }
+      10%{ opacity:0.9; }
+      to{ transform: translateY(-120vh) scale(1.35); opacity:0.0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <main class="card">
+    <div class="emoji">💘💖🥰😍❤️</div>
+    <h1>Adwoa 💕</h1>
+
+    <p>
+      You are my wife, my best friend, and my favorite person. ❤️
+    </p>
+
+    <p>
+      My life is <strong>much better with you in it</strong>—every day, in every way. 🥰
+    </p>
+
+    <p style="font-size:clamp(18px,2.8vw,22px); margin-top:14px;">
+      Will you be my Valentine? 💝
+    </p>
+
+    <div class="btns">
+      <button class="yes" id="yesBtn">YES 😍💖</button>
+      <button class="no" id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="note" id="note">
+      <h2 style="margin:0 0 6px;">Yaaay!! 🥳💖</h2>
+      <p style="margin:0;">
+        I love you, Adwoa. Forever my Valentine. ❤️❤️❤️
+      </p>
+      <p class="small" id="timeStamp"></p>
+    </div>
+
+    <p class="small">Made with love ❤️ by your husband 🥰</p>
+  </main>
+
+  <script>
+    const note = document.getElementById("note");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const hearts = document.getElementById("hearts");
+    const timeStamp = document.getElementById("timeStamp");
+
+    function burstHearts(count = 24){
+      for(let i=0;i<count;i++){
+        const el = document.createElement("div");
+        el.className = "heart";
+        el.textContent = ["❤️","💖","💘","💕","😍","🥰"][Math.floor(Math.random()*6)];
+        el.style.left = Math.random()*100 + "vw";
+        el.style.bottom = "-5vh";
+        el.style.animationDuration = (3 + Math.random()*2.5) + "s";
+        el.style.fontSize = (18 + Math.random()*18) + "px";
+        el.style.animationDelay = (Math.random()*0.25) + "s";
+        hearts.appendChild(el);
+        setTimeout(()=> el.remove(), 6500);
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      note.style.display = "block";
+      timeStamp.textContent = "💞 " + new Date().toLocaleString();
+      burstHearts(40);
+    });
+
+    // playful "No" button that tries to dodge clicks 😄
+    noBtn.addEventListener("mouseenter", () => {
+      const dx = (Math.random() * 240) - 120;
+      const dy = (Math.random() * 160) - 80;
+      noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
+    noBtn.addEventListener("click", () => {
+      burstHearts(12);
+      alert("Hehe 😄 try the other button ❤️");
+    });
+
+    // subtle ambient hearts
+    setInterval(() => burstHearts(6), 2500);
+  </script>
+</body>
+</html>
