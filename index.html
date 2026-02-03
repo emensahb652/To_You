@@ -13,8 +13,8 @@
     }
     .card{
       width:min(680px, 92vw);
-      background: rgba(255,255,255,0.9);
-      border: 1px solid rgba(255, 105, 180, 0.25);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(255, 45, 134, 0.25);
       border-radius: 24px;
       padding: 28px 22px;
       box-shadow: 0 14px 40px rgba(0,0,0,0.10);
@@ -29,10 +29,11 @@
       font-size:16px; cursor:pointer;
       box-shadow: 0 10px 24px rgba(0,0,0,0.10);
       transition: transform .12s ease;
+      user-select:none;
     }
     button:active{ transform: scale(0.98); }
     .yes{ background:#ff2d86; color:white; }
-    .no{ background:#f2f2f2; color:#333; }
+    .no{ background:#f2f2f2; color:#333; position:relative; }
     .note{
       margin-top:16px; padding:14px 14px;
       background: #fff5f9;
@@ -65,9 +66,7 @@
     <div class="emoji">💘💖🥰😍❤️</div>
     <h1>Adwoa 💕</h1>
 
-    <p>
-      You are my wife, my best friend, and my favorite person. ❤️
-    </p>
+    <p>You are my wife, my best friend, and my favorite person. ❤️</p>
 
     <p>
       My life is <strong>much better with you in it</strong>—every day, in every way. 🥰
@@ -84,9 +83,7 @@
 
     <div class="note" id="note">
       <h2 style="margin:0 0 6px;">Yaaay!! 🥳💖</h2>
-      <p style="margin:0;">
-        I love you, Adwoa. Forever my Valentine. ❤️❤️❤️
-      </p>
+      <p style="margin:0;">I love you, Adwoa. Forever my Valentine. ❤️❤️❤️</p>
       <p class="small" id="timeStamp"></p>
     </div>
 
@@ -121,7 +118,7 @@
       burstHearts(40);
     });
 
-    // playful "No" button that tries to dodge clicks 😄
+    // playful "No" button that dodges 😄
     noBtn.addEventListener("mouseenter", () => {
       const dx = (Math.random() * 240) - 120;
       const dy = (Math.random() * 160) - 80;
@@ -132,7 +129,7 @@
       alert("Hehe 😄 try the other button ❤️");
     });
 
-    // subtle ambient hearts
+    // ambient hearts
     setInterval(() => burstHearts(6), 2500);
   </script>
 </body>
